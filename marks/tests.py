@@ -734,6 +734,28 @@ class WorkspaceManagementUITests(TestCase):
 		self.assertContains(response, 'Manage Workspaces')
 		self.assertContains(response, reverse('workspace_list'))
 
+	def test_guest_manage_page_links_to_workspace_management(self):
+		guest_user = _User.objects.create_user(username='guest_ui', password='pw')
+		workspace = _make_workspace(self.teacher, slug_number=1, name='Guest workspace')
+		guest_account = GuestTeacherAccount.objects.create(
+			teacher=self.teacher,
+			guest_user=guest_user,
+			workspace=workspace,
+		)
+		_set_session(self.client, **{
+			GUEST_ACCOUNT_SESSION_KEY: guest_account.id,
+			GUEST_USERNAME_SESSION_KEY: guest_user.username,
+		})
+
+		response = self.client.get(reverse('manage'))
+
+		self.assertEqual(response.status_code, 200)
+		self.assertContains(response, 'Manage Workspaces')
+		self.assertContains(response, reverse('workspace_list'))
+
+		workspace_response = self.client.get(reverse('workspace_list'))
+		self.assertEqual(workspace_response.status_code, 200)
+
 	def test_workspace_messages_use_global_popup_style(self):
 		response = self.client.post(
 			reverse('workspace_create'),
