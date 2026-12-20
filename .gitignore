@@ -8,6 +8,7 @@ generate_icons.py
 icon_cache_test.html
 mobile_pwa_debug.html
 .vscode/
+.puku/
 
 # Environment and secrets
 .env.*
@@ -53,3 +54,10 @@ dumpdata*.json
 *.pem
 *.key
 *.p12
+
+WORKSPACE_IMPLEMENTATION_PLAN.md
+browser_cache_ui.py
+browser_navigation_ui.py
+browser_workspace_ui.py
+repro_workspace_ui.py
+browser_cache_ui.py
